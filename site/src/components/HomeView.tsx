@@ -2,7 +2,7 @@ import { ArrowRight, Download, GitBranch, MessageCircle, Play, Send } from "luci
 import Link from "next/link";
 import community from "@/config/community.json";
 import faq from "@/config/faq.json";
-import { features, gallery, panels, siteConfig, statusLabels } from "@/config/site.config";
+import { features, launcherPreview, panels, siteConfig, statusLabels } from "@/config/site.config";
 import type { Release } from "@/lib/releases";
 import { DownloadPanel } from "./DownloadPanel";
 import { Gallery } from "./Gallery";
@@ -44,7 +44,7 @@ export function HomeView({ releases }: { releases: Release[] }) {
           <div className="hero-window">
             <div className="hero-cube"><LogoMark size={56} /></div>
             <Card className="p-2">
-              <img src={gallery[0].src} alt="Окно VELTRIX Launcher" />
+              <img src={launcherPreview} alt="Окно VELTRIX Launcher" />
             </Card>
           </div>
         </div>

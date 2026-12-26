@@ -47,9 +47,12 @@ export const features: { title: string; text: string; icon: IconName; status: St
   { title: "Мастерская", text: "Раздел для оформления и своих дополнений.", icon: "workshop", status: "dev" },
 ];
 
+const screenshots = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/screenshots";
+export const launcherPreview = `${screenshots}/home.jpg`;
+
 // Пустой src показывает заглушку. Файлы кладите в public/images/screenshots.
 export const gallery = [
-  { title: "Главный экран", src: (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/screenshots/home.jpg" },
+  { title: "Главный экран", src: `${screenshots}/inside-0.5.0.png` },
   { title: "Выбор сервера", src: "" },
   { title: "Выбор сборки", src: "" },
   { title: "Выбор версии", src: "" },
