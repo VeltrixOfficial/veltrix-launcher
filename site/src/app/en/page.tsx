@@ -1,43 +1,73 @@
-import type { Metadata } from "next";
-import { Markdown } from "@/components/Markdown";
-import { PageHead } from "@/components/ui";
+import Link from "next/link";
+import { ArrowDown, ShieldCheck } from "lucide-react";
+import { Card } from "@/components/ui";
 import { gallery, siteConfig } from "@/config/site.config";
+import { Publisher } from "@/components/Publisher";
 
-export const metadata: Metadata = {
-  title: "VELTRIX Launcher for Minecraft: Java Edition",
-  description: "An independent Windows launcher for Minecraft: Java Edition. Learn about game profiles, Microsoft sign-in and privacy.",
+export const metadata = {
+  title: { absolute: "VELTRIX Launcher for Minecraft: Java Edition" },
+  alternates: { canonical: siteConfig.url + "/en/", languages: { en: siteConfig.url + "/en/", ru: siteConfig.url + "/" } },
 };
 
-const overview = `## What you can do
-
-Choose a game version, configure a profile and select a server or a single-player world. VELTRIX is an independent beta project for Windows 10 and 11 (x64).
-
-## Microsoft sign-in and game ownership
-
-**Beta 0.2.1 ships without a configured Microsoft application ID.** New users cannot sign in or launch the game in this build. VELTRIX has no offline authentication mode. Playing requires a personal Microsoft account with a valid Minecraft: Java Edition license.
-
-The launcher implements the OAuth device code flow. Once configured, it will display a code for you to enter on Microsoft's sign-in page. Only enter a code from a sign-in you started yourself. You enter your password on Microsoft's site. VELTRIX requests XboxLive.signin for authentication and offline_access to renew the session.
-
-The launcher uses Xbox Live and XSTS to sign in to Minecraft Services. It checks game ownership and retrieves the Java Edition profile so it can start the game with the licensed player's name and UUID.
-
-## Privacy and account removal
-
-The launcher stores settings and game profiles on your computer. When sign-in is enabled, it saves the Minecraft name and UUID, license status, available Xbox identifiers, sign-in time and session tokens in a local file encrypted using Electron safeStorage. The launcher passes the game session to Minecraft at launch. To delete the saved session, open Account (Аккаунт) and choose Unlink account (Отвязать аккаунт). This leaves your game files and preferences intact.
-
-Game and mod downloads contact the relevant file hosts, which receive your IP address. This site stores your theme locally and uses GitHub Pages and Google Fonts. GitHub Issues are public. Keep personal details, tokens and sign-in codes out of reports.
-
-## Project links
-
-[GitHub repository](${siteConfig.repoUrl}) · [Report an issue](${siteConfig.repoUrl}/issues) · [Privacy in Russian](/privacy) · [Terms in Russian](/terms)`;
+const checks = [
+  ["Sign in", "The player starts sign-in in VELTRIX, then enters a device code on Microsoft’s website. Only Microsoft handles the password. The launcher uses Xbox Live and XSTS to request a Minecraft session.", "POST /authentication/login_with_xbox"],
+  ["Check ownership", "The launcher checks the signed-in account’s game entitlements. Without a valid Minecraft: Java Edition license, it blocks game launch, including single-player and server play.", "GET /entitlements/mcstore"],
+  ["Load the player profile", "The launcher retrieves the player’s Java Edition name and UUID. It needs both, plus the game session and confirmed license, before it can start Minecraft.", "GET /minecraft/profile"],
+];
 
 export default function Page() {
   return (
-    <article lang="en">
-      <PageHead eyebrow="MINECRAFT: JAVA EDITION" title="VELTRIX LAUNCHER" text="Manage game versions, profiles and servers on Windows." />
-      <div className="wrap max-w-3xl py-10">
-        <img src={gallery[0].src} alt="VELTRIX home screen with the black hole wallpaper, Minecraft version selector and Play button" />
-        <Markdown source={overview} />
-      </div>
+    <article>
+      <section className="page-head">
+        <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-[0.85fr_1.15fr] lg:py-16">
+          <div className="min-w-0">
+            <p className="eyebrow">WINDOWS 10 / 11 · X64 · BETA</p>
+            <h1 className="pixel text-4xl font-bold md:text-5xl">VELTRIX LAUNCHER</h1>
+            <p className="lead mt-5">An independent launcher for Minecraft: Java Edition. Organize game profiles, choose a version and select a server from one window.</p>
+            <p className="mt-4">Playing requires a personal Microsoft account and a valid Java Edition license. VELTRIX does not support offline authentication.</p>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <a className="btn btn-primary" href="#authentication">How sign-in works <ArrowDown size={16} /></a>
+              <Link className="btn btn-ghost" href="/en/privacy"><ShieldCheck size={17} /> Privacy policy</Link>
+            </div>
+            <p className="mt-7 text-sm font-medium">{siteConfig.disclaimer}</p>
+          </div>
+          <figure className="min-w-0">
+            <Card className="p-2">
+              <a href={gallery[0].src} aria-label="Open the full VELTRIX screenshot">
+                <img width={1244} height={773} className="h-auto w-full" src={gallery[0].src} alt="VELTRIX home screen with the version selector, Play button and black hole wallpaper" />
+              </a>
+            </Card>
+            <figcaption className="muted mt-4 text-sm">Interface preview · v0.5.0 · Russian UI · “Гость” means signed out</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section className="wrap py-12" id="authentication">
+        <p className="eyebrow">MINECRAFT SERVICES</p>
+        <h2 className="pixel text-3xl font-bold md:text-4xl">Sign-in and license checks</h2>
+        <p className="mt-4 max-w-3xl"><strong>Development status.</strong> Beta {siteConfig.version} includes the sign-in code but has no Microsoft application ID configured. New sign-ins and gameplay are unavailable in that build. No public download is available yet. The screenshot above previews a newer interface.</p>
+        <p className="muted mt-3 max-w-3xl">The following steps describe the configured flow. The launcher uses the OAuth 2.0 device code flow and requests <code>XboxLive.signin</code> for Xbox authentication and <code>offline_access</code> to renew the session. Session renewal does not enable offline play.</p>
+        <ol className="mt-8 grid gap-6 lg:grid-cols-3">
+          {checks.map(([heading, detail, endpoint], i) => (
+            <li key={heading} className="vx-card flex min-w-0 flex-col p-6">
+              <span className="pixel accent text-2xl">0{i+1}</span>
+              <h3 className="mt-3 text-xl font-semibold">{heading}</h3>
+              <p className="muted mt-3 mb-5">{detail}</p>
+              <code className="mt-auto text-sm [overflow-wrap:anywhere]">{endpoint}</code>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-3xl text-sm">Only enter a device code for a sign-in you started yourself. Never send anyone a code, password or session token. This website does not handle sign-in.</p>
+      </section>
+      <section className="wrap pb-14">
+        <h2 className="pixel mb-4 text-3xl">Project and support</h2>
+        <Publisher english />
+        <div className="prose mt-5 flex flex-wrap gap-5">
+          <Link href="/en/privacy">Privacy policy</Link>
+          <Link href="/en/terms">Terms of use</Link>
+          <Link href="/en/support">Support</Link>
+          <a href={siteConfig.repoUrl}>Project repository</a>
+        </div>
+      </section>
     </article>
   );
 }

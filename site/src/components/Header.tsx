@@ -1,10 +1,10 @@
 "use client";
 
-import { Download, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { mainNav } from "@/config/navigation";
+import { useEffect, useState } from "react";
+import { englishNav, isEnglish, mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site.config";
 import { LogoMark } from "./PixelArt";
 
@@ -15,14 +15,19 @@ function toggleTheme() {
   try {
     localStorage.setItem("veltrix-theme", next);
   } catch {
-    // хранилище недоступно: тема живёт до перезагрузки
+    // The theme still works for the current page.
   }
 }
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  const links = mainNav.map((item) => (
+  const pathname = usePathname().replace(/\/$/, "") || "/";
+  const english = isEnglish(pathname);
+  const lang = english ? "en" : "ru";
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  const alternate = english ? pathname.slice(3) || "/" :
+    ["/privacy", "/terms", "/support"].includes(pathname) ? "/en" + pathname : "/en";
+  const links = (english ? englishNav : mainNav).map((item) => (
     <Link
       key={item.href}
       href={item.href}
@@ -35,30 +40,30 @@ export function Header() {
   ));
 
   return (
-    <header className="site-header">
+    <header className="site-header" lang={lang}>
       <div className="wrap flex h-16 items-center justify-between gap-3">
-        <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
+        <Link href={english ? "/en" : "/"} className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <LogoMark size={30} />
           <span className="pixel text-xl font-bold tracking-wide">{siteConfig.name}</span>
         </Link>
-        <nav className="hidden gap-6 lg:flex" aria-label="Основная навигация">{links}</nav>
+        <nav className="hidden gap-6 lg:flex" aria-label={english ? "Main navigation" : "Основная навигация"}>{links}</nav>
         <div className="flex items-center gap-2">
-          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Переключить тему">
+          <Link href={alternate} hrefLang={english ? "ru" : "en"} className="btn btn-ghost btn-sm" onClick={() => setOpen(false)}>
+            <span className="hidden sm:inline">{english ? "Русский" : "English"}</span>
+            <span className="sm:hidden">{english ? "RU" : "EN"}</span>
+          </Link>
+          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={english ? "Toggle theme" : "Переключить тему"}>
             <Sun size={18} className="only-dark" />
             <Moon size={18} className="only-light" />
           </button>
-          <Link href="/download" className="btn btn-primary btn-sm hidden sm:inline-flex">
-            <Download size={16} /> Download
-          </Link>
-          <button type="button" className="icon-btn lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Меню">
+          <button type="button" className="icon-btn lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={english ? "Menu" : "Меню"}>
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="mobile-menu wrap flex flex-col gap-1 pb-4 lg:hidden" aria-label="Мобильная навигация">
+        <nav className="mobile-menu wrap flex flex-col gap-1 pb-4 lg:hidden" aria-label={english ? "Mobile navigation" : "Мобильная навигация"}>
           {links}
-          <Link href="/download" className="btn btn-primary mt-2" onClick={() => setOpen(false)}>Download</Link>
         </nav>
       )}
     </header>

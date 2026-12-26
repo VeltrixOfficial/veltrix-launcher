@@ -1,0 +1,26 @@
+name: VELTRIX support / Поддержка
+description: Contact the VELTRIX project about the launcher or website.
+title: "[Support] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This ticket will be public. Never post passwords, tokens, device codes, personal details or full logs.
+        Обращение будет публичным. Не публикуйте пароли, токены, коды входа, личные данные и полные журналы.
+  - type: dropdown
+    id: subject
+    attributes:
+      label: Topic / Тема
+      options:
+        - Launcher / Лаунчер
+        - Website / Сайт
+        - General question / Общий вопрос
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Question or issue / Вопрос или проблема
+      description: For a bug, include Windows and launcher versions and steps to reproduce it. Для ошибки укажите версии Windows и лаунчера и шаги для повтора.
+    validations:
+      required: true

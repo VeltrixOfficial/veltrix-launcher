@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site.config";
 import Link from "next/link";
 import { DownloadPanel } from "@/components/DownloadPanel";
 import { Card, PageHead } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Скачать", description: "Скачать VELTRIX Launcher для Windows x64." };
+export const metadata: Metadata = { title: "Версия для Windows", description: "Статус бета-версии и системные требования VELTRIX Launcher для Windows x64." };
 
 const steps = [
   ["01", "Скачайте ZIP", "Portable-архив для Windows x64."],
@@ -14,10 +15,10 @@ const steps = [
 export default function Page() {
   return (
     <>
-      <PageHead eyebrow="DOWNLOAD" title="GET VELTRIX" text="Переносная версия лаунчера для Windows 10 и 11." />
+      <PageHead eyebrow="VELTRIX LAUNCHER" title="ВЕРСИЯ ДЛЯ WINDOWS" text="Переносная версия лаунчера для Windows 10 и 11." />
       <div className="wrap py-12">
         <DownloadPanel />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {siteConfig.downloadUrl && <div className="mt-12 grid gap-6 md:grid-cols-3">
           {steps.map(([n, title, text]) => (
             <Card key={n} className="p-5">
               <p className="pixel accent text-2xl">{n}</p>
@@ -25,8 +26,8 @@ export default function Page() {
               <p className="muted text-sm">{text}</p>
             </Card>
           ))}
-        </div>
-        <Link href="/docs#install" className="btn btn-ghost mt-10">Подробная инструкция</Link>
+        </div>}
+        <Link href="/docs#install" className="btn btn-ghost mt-10">Как установить после выхода</Link>
       </div>
     </>
   );

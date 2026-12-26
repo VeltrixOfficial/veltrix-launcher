@@ -1,3 +1,4 @@
+import { Publisher } from "@/components/Publisher";
 import type { Metadata } from "next";
 import { Markdown } from "@/components/Markdown";
 import { PageHead } from "@/components/ui";
@@ -10,11 +11,11 @@ VELTRIX Launcher находится в разработке и предоста�
 
 ## Minecraft
 
-VELTRIX не связан с Mojang или Microsoft и не одобрен ими. Для игры нужна лицензионная копия Minecraft, а использование игры регулируется правилами Mojang.
+VELTRIX не связан с Mojang или Microsoft и не одобрен ими. Для игры нужна лицензионная копия Minecraft, пользоваться игрой следует в соответствии с [лицензионным соглашением Minecraft](https://www.minecraft.net/en-us/eula) и [правилами использования](https://www.minecraft.net/en-us/usage-guidelines).
 
 ## Загрузки
 
-Скачивайте лаунчер только по ссылкам с этого сайта.
+VELTRIX не предоставляет лицензию на игру. Скачивайте лаунчер только по ссылкам с этого сайта.
 
 ## Изменения
 
@@ -24,7 +25,7 @@ export default function Page() {
   return (
     <>
       <PageHead eyebrow="LEGAL" title="СОГЛАШЕНИЕ" />
-      <div className="wrap max-w-3xl py-12"><Markdown source={text} /></div>
+      <div className="wrap max-w-3xl py-12"><Publisher /><Markdown source={text} /></div>
     </>
   );
 }

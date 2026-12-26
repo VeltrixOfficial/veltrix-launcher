@@ -69,7 +69,7 @@ body {
     font: 500 0.78rem "Geist Mono", ui-monospace, monospace; letter-spacing: 0.18em; color: var(--accent);
   }
   .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--accent); }
-  .h-section { font: 700 clamp(1.75rem, 7.6vw, 3.4rem) / 1.05 "Pixelify Sans", ui-monospace, monospace; overflow-wrap: anywhere; }
+  .h-section { font: 700 clamp(1.5rem, 6.5vw, 3.4rem) / 1.05 "Pixelify Sans", ui-monospace, monospace; overflow-wrap: anywhere; }
 
   .site-header {
     position: sticky; top: 0; z-index: 30;
@@ -191,6 +191,7 @@ body {
   .doc-link[aria-current="page"] { color: var(--text); border-color: var(--accent); background: var(--surface); }
   .doc-link:disabled { cursor: not-allowed; opacity: 0.6; }
 
+  .prose { overflow-wrap: anywhere; }
   .prose > * + * { margin-top: 1rem; }
   .prose h2 { font-size: 1.3rem; font-weight: 600; margin-top: 2rem; }
   .prose h3 { font-weight: 600; }

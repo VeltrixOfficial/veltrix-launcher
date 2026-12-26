@@ -7,13 +7,13 @@ import { Card } from "./ui";
 
 export function DownloadPanel() {
   const { portable, installer } = downloads;
-  const url = process.env.VELTRIX_DOWNLOAD_URL || portable.url;
+  const url = siteConfig.downloadUrl;
   const facts = [
     ["Версия", downloads.version],
     ["Система", `${portable.os} ${portable.arch}`],
     ["Тип", portable.type],
     ["Формат", portable.format],
-    ["Дата релиза", formatDate(downloads.releaseDate)],
+    ...(downloads.releaseDate ? [["Дата релиза", formatDate(downloads.releaseDate)]] : []),
   ];
 
   return (
@@ -43,22 +43,16 @@ export function DownloadPanel() {
             ) : (
               <>
                 <p className="notice mb-4" role="status">
-                  <Info size={16} /> Архив для Windows появится в разделе релизов проекта.
+                  <Info size={16} /> Публичной сборки для скачивания пока нет.
                 </p>
-                <a className="btn btn-primary" href={siteConfig.repoUrl + "/releases"}>Релизы на GitHub</a>
+                <a className="btn btn-primary" href={siteConfig.repoUrl}>Проект на GitHub</a>
               </>
             )}
           </div>
           <p className="muted mt-4 text-sm">
             Это переносная версия: внутри ZIP лежит исполняемый файл лаунчера, установка не нужна.
           </p>
-          <p className="muted mt-2 text-sm">
-            {installer.url ? (
-              <a className="underline" href={installer.url}>Скачать установщик ({installer.format})</a>
-            ) : (
-              `Установщик ${installer.format}: Planned`
-            )}
-          </p>
+          {installer.url && <a className="underline" href={installer.url}>Скачать установщик ({installer.format})</a>}
         </div>
         <div>
           <h4 className="pixel text-lg">Системные требования</h4>

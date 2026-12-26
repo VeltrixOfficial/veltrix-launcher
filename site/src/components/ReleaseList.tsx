@@ -14,7 +14,7 @@ export function ReleaseList({ releases, filters = false }: { releases: Release[]
 
   return (
     <div>
-      {filters && (
+      {filters && releases.some(r => Object.keys(r.changes).length > 0) && (
         <div className="mb-8 flex flex-wrap gap-2">
           {(["all", ...categories] as const).map((c) => (
             <button key={c} type="button" className="chip chip-btn" aria-pressed={filter === c} onClick={() => setFilter(c)}>
@@ -33,7 +33,7 @@ export function ReleaseList({ releases, filters = false }: { releases: Release[]
               <div className="grid gap-4 md:grid-cols-[180px_1fr_auto] md:items-start">
                 <div>
                   <p className="pixel text-3xl">v{release.version}</p>
-                  <p className="mono muted text-xs">{formatDate(release.date)}</p>
+                  {release.date && <p className="mono muted text-xs">{formatDate(release.date)}</p>}
                 </div>
                 <div>
                   <p>{release.summary}</p>
@@ -45,9 +45,9 @@ export function ReleaseList({ releases, filters = false }: { releases: Release[]
                     )}
                   </div>
                 </div>
-                <button type="button" className="btn btn-ghost btn-sm" aria-expanded={shown} onClick={() => setOpen(shown ? null : release.version)}>
+                {present.length > 0 && <button type="button" className="btn btn-ghost btn-sm" aria-expanded={shown} onClick={() => setOpen(shown ? null : release.version)}>
                   Подробнее <ChevronDown size={16} className={shown ? "rotate-180" : ""} />
-                </button>
+                </button>}
               </div>
               {shown && (
                 <div className="details-body mt-5">

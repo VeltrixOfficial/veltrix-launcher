@@ -1,3 +1,4 @@
+import { Publisher } from "@/components/Publisher";
 import type { Metadata } from "next";
 import { Markdown } from "@/components/Markdown";
 import { PageHead } from "@/components/ui";
@@ -18,7 +19,7 @@ VELTRIX сохраняет настройки, игровые профили и 
 
 ## Как удалить сохранённый сеанс
 
-Откройте раздел **Аккаунт** и нажмите **Отвязать аккаунт**. Лаунчер удалит файл сеанса VELTRIX. Настройки, установленные игры и данные в старой папке KIVENTH сохранятся. Управлять разрешениями приложений можно в [учётной записи Microsoft](https://account.live.com/consent/Manage).
+Сеанс сохраняется до отвязки или замены аккаунта. Откройте раздел **Аккаунт** и нажмите **Отвязать аккаунт**. Лаунчер удалит файл сеанса VELTRIX. Настройки, установленные игры и данные в старой папке KIVENTH сохранятся. Управлять разрешениями приложений можно в [учётной записи Microsoft](https://account.live.com/consent/Manage).
 
 ## Сетевые запросы
 
@@ -34,7 +35,7 @@ export default function Page() {
   return (
     <>
       <PageHead eyebrow="LEGAL" title="КОНФИДЕНЦИАЛЬНОСТЬ" text="Сайт и лаунчер VELTRIX" />
-      <div className="wrap max-w-3xl py-12"><Markdown source={text} /></div>
+      <div className="wrap max-w-3xl py-12"><Publisher /><Markdown source={text} /></div>
     </>
   );
 }

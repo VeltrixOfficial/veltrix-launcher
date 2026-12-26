@@ -2,6 +2,9 @@ import downloads from "./downloads.json";
 
 export const siteConfig = {
   name: "VELTRIX",
+  publisher: "nikitamokrinskiy09-eng",
+  contact: "",
+  disclaimer: "NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.",
   repoUrl: "https://github.com/" + (process.env.NEXT_PUBLIC_REPOSITORY || "nikitamokrinskiy09-eng/veltrix-launcher"),
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   title: "VELTRIX Launcher — лаунчер Minecraft",
@@ -12,6 +15,7 @@ export const siteConfig = {
   version: downloads.version,
   stage: "Beta",
   platform: "Windows 10 / 11",
+  downloadUrl: process.env.VELTRIX_DOWNLOAD_URL || downloads.portable.url,
   arch: "x64",
   /** "owner/repo": если заполнить, релизы берутся из GitHub Releases */
   githubRepo: "",
@@ -50,9 +54,9 @@ export const features: { title: string; text: string; icon: IconName; status: St
 const screenshots = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/screenshots";
 export const launcherPreview = `${screenshots}/home.jpg`;
 
-// Пустой src показывает заглушку. Файлы кладите в public/images/screenshots.
+// Показываем только загруженные скриншоты. Файлы кладите в public/images/screenshots.
 export const gallery = [
-  { title: "Главный экран", src: `${screenshots}/inside-0.5.0.png` },
+  { title: "Главный экран · Предпросмотр интерфейса 0.5.0", src: `${screenshots}/inside-0.5.0.png` },
   { title: "Выбор сервера", src: "" },
   { title: "Выбор сборки", src: "" },
   { title: "Выбор версии", src: "" },
