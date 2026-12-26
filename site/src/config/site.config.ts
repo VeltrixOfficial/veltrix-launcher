@@ -1,0 +1,57 @@
+import downloads from "./downloads.json";
+
+export const siteConfig = {
+  name: "VELTRIX",
+  repoUrl: "https://github.com/" + (process.env.NEXT_PUBLIC_REPOSITORY || "nikitamokrinskiy09-eng/veltrix-launcher"),
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  title: "VELTRIX Launcher — лаунчер Minecraft",
+  description:
+    "VELTRIX — независимый лаунчер Minecraft: Java Edition для Windows. Выбирайте версию игры, сборку и сервер в одном окне.",
+  about:
+    "Для игры потребуется личный аккаунт Microsoft с лицензией Minecraft: Java Edition. Лаунчер проверяет право на игру через Minecraft Services. Запуск без авторизации не предусмотрен.",
+  version: downloads.version,
+  stage: "Beta",
+  platform: "Windows 10 / 11",
+  arch: "x64",
+  /** "owner/repo": если заполнить, релизы берутся из GitHub Releases */
+  githubRepo: "",
+  /** Включить, когда вход через Microsoft действительно заработает */
+  microsoftAuth: false,
+};
+
+export type Status = "ready" | "dev" | "planned";
+
+export const statusLabels: Record<Status, string> = {
+  ready: "Available",
+  dev: "In Development",
+  planned: "Planned",
+};
+
+export type IconName = "server" | "version" | "build" | "settings" | "update" | "mods" | "friends" | "workshop";
+
+export const panels: { title: string; text: string; icon: IconName }[] = [
+  { title: "YOUR SERVER", text: "Удобный выбор игрового сервера.", icon: "server" },
+  { title: "YOUR VERSION", text: "Выбор необходимой версии Minecraft.", icon: "version" },
+  { title: "YOUR BUILD", text: "Управление игровыми сборками.", icon: "build" },
+];
+
+// Меняйте status, когда функция действительно заработает в релизе.
+export const features: { title: string; text: string; icon: IconName; status: Status }[] = [
+  { title: "Выбор сервера", text: "Подключение выбирается прямо на главном экране.", icon: "server", status: "ready" },
+  { title: "Версии Minecraft", text: "Нужная версия игры перед запуском.", icon: "version", status: "ready" },
+  { title: "Сборки", text: "Отдельные игровые профили под разные задачи.", icon: "build", status: "ready" },
+  { title: "Настройки", text: "Параметры запуска и лаунчера в одном разделе.", icon: "settings", status: "ready" },
+  { title: "Обновления", text: "Обновление лаунчера без ручной замены файлов.", icon: "update", status: "dev" },
+  { title: "Моды", text: "Дополнения для ваших профилей.", icon: "mods", status: "dev" },
+  { title: "Друзья", text: "Список друзей для совместной игры.", icon: "friends", status: "dev" },
+  { title: "Мастерская", text: "Раздел для оформления и своих дополнений.", icon: "workshop", status: "dev" },
+];
+
+// Пустой src показывает заглушку. Файлы кладите в public/images/screenshots.
+export const gallery = [
+  { title: "Главный экран", src: (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/screenshots/home.jpg" },
+  { title: "Выбор сервера", src: "" },
+  { title: "Выбор сборки", src: "" },
+  { title: "Выбор версии", src: "" },
+  { title: "Настройки", src: "" },
+];

@@ -1,0 +1,21 @@
+{
+  "version": "0.2.1",
+  "releaseDate": null,
+  "portable": {
+    "os": "Windows",
+    "arch": "x64",
+    "type": "Portable",
+    "format": "ZIP",
+    "url": ""
+  },
+  "installer": {
+    "format": "EXE",
+    "url": ""
+  },
+  "requirements": [
+    "Windows 10 или 11, 64-bit",
+    "Java 17+ для Minecraft 1.20.1 (новым версиям игры может требоваться Java 21)",
+    "Интернет для загрузки файлов игры",
+    "Лицензионная копия Minecraft: Java Edition"
+  ]
+}

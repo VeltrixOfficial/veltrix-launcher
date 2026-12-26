@@ -1,0 +1,6 @@
+[
+  { "id": "discord", "name": "Discord", "description": "Общение игроков и быстрая помощь.", "url": "" },
+  { "id": "telegram", "name": "Telegram", "description": "Новости проекта и анонсы релизов.", "url": "" },
+  { "id": "youtube", "name": "YouTube", "description": "Видео о лаунчере и сборках.", "url": "" },
+  { "id": "github", "name": "GitHub", "description": "Релизы и сообщения об ошибках.", "url": "" }
+]
