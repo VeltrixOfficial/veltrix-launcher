@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://nikitamokrinskiy09-eng.github.io/veltrix-launcher/sitemap.xml

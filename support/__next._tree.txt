@@ -1,0 +1,5 @@
+:HL["/veltrix-launcher/_next/static/css/f7d1895c3b99ff00.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Pixelify+Sans:wght@500;600;700&display=swap","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"support","h":64,"c":"$Q2"}]]
+0:{"b":"XQYXPmcuXsF7_u8bzMizg","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
