@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Markdown } from "@/components/Markdown";
 import { PageHead } from "@/components/ui";
-import { launcherPreview, siteConfig } from "@/config/site.config";
+import { gallery, siteConfig } from "@/config/site.config";
 
 export const metadata: Metadata = {
   title: "VELTRIX Launcher for Minecraft: Java Edition",
@@ -35,7 +35,7 @@ export default function Page() {
     <article lang="en">
       <PageHead eyebrow="MINECRAFT: JAVA EDITION" title="VELTRIX LAUNCHER" text="Manage game versions, profiles and servers on Windows." />
       <div className="wrap max-w-3xl py-10">
-        <img src={launcherPreview} alt="VELTRIX beta showing the game profile, version and server selectors" />
+        <img src={gallery[0].src} alt="VELTRIX home screen with the black hole wallpaper, Minecraft version selector and Play button" />
         <Markdown source={overview} />
       </div>
     </article>
