@@ -46,17 +46,17 @@ export const features: { title: string; text: string; icon: IconName; status: St
   { title: "Сборки", text: "Отдельные игровые профили под разные задачи.", icon: "build", status: "ready" },
   { title: "Настройки", text: "Параметры запуска и лаунчера в одном разделе.", icon: "settings", status: "ready" },
   { title: "Обновления", text: "Обновление лаунчера без ручной замены файлов.", icon: "update", status: "dev" },
-  { title: "Моды", text: "Дополнения для ваших профилей.", icon: "mods", status: "dev" },
+  { title: "Моды", text: "Добавление и отключение локальных модов в профиле.", icon: "mods", status: "ready" },
   { title: "Друзья", text: "Список друзей для совместной игры.", icon: "friends", status: "dev" },
   { title: "Мастерская", text: "Раздел для оформления и своих дополнений.", icon: "workshop", status: "dev" },
 ];
 
 const screenshots = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/screenshots";
-export const launcherPreview = `${screenshots}/home.jpg`;
+export const launcherPreview = `${screenshots}/inside-0.5.0.png`;
 
 // Показываем только загруженные скриншоты. Файлы кладите в public/images/screenshots.
 export const gallery = [
-  { title: "Главный экран · Предпросмотр интерфейса 0.5.0", src: `${screenshots}/inside-0.5.0.png` },
+  { title: "Главный экран · Предпросмотр интерфейса 0.5.0", src: launcherPreview },
   { title: "Выбор сервера", src: "" },
   { title: "Выбор сборки", src: "" },
   { title: "Выбор версии", src: "" },

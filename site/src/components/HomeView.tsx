@@ -49,8 +49,9 @@ export function HomeView({ releases }: { releases: Release[] }) {
           <div className="hero-window">
             <div className="hero-cube"><LogoMark size={56} /></div>
             <Card className="p-2">
-              <img src={launcherPreview} alt="Окно VELTRIX Launcher" />
+              <img src={launcherPreview} alt="Главный экран VELTRIX 0.5.0" />
             </Card>
+            <p className="muted mt-4 text-sm">Скриншот интерфейса 0.5.0</p>
           </div>
         </div>
       </section>

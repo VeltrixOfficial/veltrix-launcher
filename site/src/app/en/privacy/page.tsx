@@ -6,17 +6,17 @@ export const metadata = { title: "Privacy policy", description: "What VELTRIX st
 
 const text = `## On your computer
 
-VELTRIX stores your preferences, game profiles and launch settings locally. When upgrading from KIVENTH, it may copy preferences and an encrypted session from the old data folder. The original folder remains on disk.
+VELTRIX stores preferences, profiles, server addresses, appearance settings and launch options on your computer. The interface also keeps the last player name and an optional display name locally. Game output is saved in local logs that may contain player names, server addresses and file paths. When upgrading from KIVENTH, it may copy preferences and an encrypted session from the old data folder. The original folder remains on disk.
 
 ## Microsoft sign-in
 
-Microsoft sign-in is not configured in beta 0.2.1. The following describes the sign-in code when configured. You enter the device code on Microsoft’s website. VELTRIX does not ask for your Microsoft password. It uses Microsoft, Xbox Live and Minecraft Services to authenticate, check game ownership and retrieve your Java Edition profile.
+Microsoft sign-in is not configured in beta 0.6.1. The following describes the sign-in code when configured. You enter the device code on Microsoft’s website. VELTRIX does not ask for your Microsoft password. It uses Microsoft, Xbox Live and Minecraft Services to authenticate, check game ownership and retrieve your Java Edition profile.
 
-The launcher requests XboxLive.signin to sign in through Xbox and offline_access to renew the session. It stores the Minecraft name and UUID, license status, available Xbox identifiers, account link time, and access and refresh tokens with expiration information. It encrypts the local session file using Electron safeStorage. At launch it passes the game profile and Minecraft session token to the game.
+The launcher requests XboxLive.signin to sign in through Xbox and offline_access to renew the session. It stores the Minecraft name and UUID, license status, available Xbox identifiers, account link time, and a Minecraft access token, a Microsoft refresh token when provided, and expiration information. It encrypts the local session file using Electron safeStorage. At launch it passes the game profile and Minecraft session token to the game.
 
 ## Removing a saved account
 
-The saved session stays on the computer until you unlink or replace it. Open **Account (Аккаунт)** and choose **Unlink account (Отвязать аккаунт)** to delete the launcher’s session file. This leaves your game files, preferences and any old KIVENTH folder intact. You can also [manage application permissions at Microsoft](https://account.live.com/consent/Manage).
+The saved session stays on the computer until you unlink or replace it. Open **Account (Аккаунт)** and choose **Unlink account (Отвязать аккаунт)** to delete the launcher’s session file. Game files, logs, local preferences and the old KIVENTH folder remain on disk. In the original beta, a legacy session file left in that folder may be copied back at startup. You can also [manage application permissions at Microsoft](https://account.live.com/consent/Manage).
 
 ## Downloads and online services
 
