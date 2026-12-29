@@ -2,7 +2,7 @@
 
 Independent Minecraft: Java Edition launcher for Windows 10/11 (beta).
 
-[Website](https://nikitamokrinskiy09-eng.github.io/veltrix-launcher/) · [English overview](https://nikitamokrinskiy09-eng.github.io/veltrix-launcher/en/) · [Privacy](https://nikitamokrinskiy09-eng.github.io/veltrix-launcher/en/privacy/) · [Terms](https://nikitamokrinskiy09-eng.github.io/veltrix-launcher/en/terms/) · [Support](https://nikitamokrinskiy09-eng.github.io/veltrix-launcher/en/support/)
+[Website](https://veltrixofficial.github.io/veltrix-launcher/) · [English overview](https://veltrixofficial.github.io/veltrix-launcher/en/) · [Privacy](https://veltrixofficial.github.io/veltrix-launcher/en/privacy/) · [Terms](https://veltrixofficial.github.io/veltrix-launcher/en/terms/) · [Support](https://veltrixofficial.github.io/veltrix-launcher/en/support/)
 
 Playing requires a personal Microsoft account and a licensed copy of Minecraft: Java Edition. A guest can manage profiles but cannot start a single-player game or join a server. **Beta 0.6.1 does not yet have Microsoft sign-in configured, so new users cannot launch the game in this build.**
 

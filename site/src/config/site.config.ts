@@ -2,10 +2,10 @@ import downloads from "./downloads.json";
 
 export const siteConfig = {
   name: "VELTRIX",
-  publisher: "nikitamokrinskiy09-eng",
+  publisher: "VeltrixOfficial",
   contact: "",
   disclaimer: "NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.",
-  repoUrl: "https://github.com/" + (process.env.NEXT_PUBLIC_REPOSITORY || "nikitamokrinskiy09-eng/veltrix-launcher"),
+  repoUrl: "https://github.com/" + (process.env.NEXT_PUBLIC_REPOSITORY || "VeltrixOfficial/veltrix-launcher"),
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   title: "VELTRIX Launcher — лаунчер Minecraft",
   description:

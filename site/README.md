@@ -1,6 +1,6 @@
 # Сайт VELTRIX
 
-[Открыть сайт](https://nikitamokrinskiy09-eng.github.io/veltrix-launcher/)
+[Открыть сайт](https://veltrixofficial.github.io/veltrix-launcher/)
 
 Ветка main содержит исходники в папке site. GitHub Pages публикует корень ветки gh-pages при каждом обновлении этой ветки.
 
@@ -21,7 +21,7 @@ npm run dev
 
 ```sh
 npm run build
-git clone --branch gh-pages --single-branch https://github.com/nikitamokrinskiy09-eng/veltrix-launcher.git ../pages-export
+git clone --branch gh-pages --single-branch https://github.com/VeltrixOfficial/veltrix-launcher.git ../pages-export
 cp -R out/. ../pages-export/
 git -C ../pages-export add .
 git -C ../pages-export status --short
