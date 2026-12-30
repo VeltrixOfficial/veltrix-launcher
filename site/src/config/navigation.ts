@@ -18,9 +18,15 @@ export function isEnglish(path: string) {
 }
 
 export const englishNav = [
-  { href: "/en", label: "Overview" },
-  { href: "/en#authentication", label: "Sign-in" },
+  { href: "/en", label: "Home" },
+  { href: "/en/download", label: "For Windows" },
+  { href: "/en/#features", label: "Features" },
+  { href: "/en/releases", label: "Updates" },
+  { href: "/en/docs", label: "Documentation" },
+  { href: "/en/support", label: "Support" },
+];
+export const englishFooterNav = [
+  { href: "/en/support", label: "Support" },
   { href: "/en/privacy", label: "Privacy" },
   { href: "/en/terms", label: "Terms" },
-  { href: "/en/support", label: "Support" },
 ];

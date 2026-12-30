@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
-    "postbuild": "node -e \"require('node:fs').writeFileSync('out/.nojekyll','')\""
+    "postbuild": "node scripts/finalize-export.mjs"
   },
   "dependencies": {
     "lucide-react": ">=0.500.0",

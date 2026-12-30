@@ -25,8 +25,8 @@ export function Header() {
   const english = isEnglish(pathname);
   const lang = english ? "en" : "ru";
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  const alternate = english ? pathname.slice(3) || "/" :
-    ["/privacy", "/terms", "/support"].includes(pathname) ? "/en" + pathname : "/en";
+  const alternate = english ? (pathname === "/en/authentication" ? "/docs#microsoft" : pathname.slice(3) || "/") :
+    ["/privacy", "/terms", "/support", "/download", "/docs", "/releases"].includes(pathname) ? "/en" + pathname : "/en";
   const links = (english ? englishNav : mainNav).map((item) => (
     <Link
       key={item.href}

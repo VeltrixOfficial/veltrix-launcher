@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { englishNav, footerNav, isEnglish } from "@/config/navigation";
+import { englishFooterNav, footerNav, isEnglish } from "@/config/navigation";
 import { siteConfig } from "@/config/site.config";
 
 
@@ -17,7 +17,7 @@ export function Footer() {
           <span className="mono muted text-xs">v{siteConfig.version} · {siteConfig.stage}</span>
         </div>
         <nav className="flex flex-wrap gap-5">
-          {(english ? englishNav : footerNav).map((l) => <Link key={l.href} href={l.href} className="nav-link">{l.label}</Link>)}
+          {(english ? englishFooterNav : footerNav).map((l) => <Link key={l.href} href={l.href} className="nav-link">{l.label}</Link>)}
         </nav>
       </div>
       <div className="wrap pb-8 text-sm">

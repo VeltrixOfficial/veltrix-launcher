@@ -7,7 +7,7 @@ import { Card } from "./ui";
 
 const categories = Object.keys(categoryLabels) as Category[];
 
-export function ReleaseList({ releases, filters = false }: { releases: Release[]; filters?: boolean }) {
+export function ReleaseList({ releases, filters = false, english = false }: { releases: Release[]; filters?: boolean; english?: boolean }) {
   const [filter, setFilter] = useState<Category | "all">("all");
   const [open, setOpen] = useState<string | null>(null);
   const visible = releases.filter((r) => filter === "all" || r.changes[filter]?.length);
@@ -23,7 +23,7 @@ export function ReleaseList({ releases, filters = false }: { releases: Release[]
           ))}
         </div>
       )}
-      {!visible.length && <p className="muted">Пока нет опубликованных записей в этой категории.</p>}
+      {!visible.length && <p className="muted">{english ? "No entries have been published in this category yet." : "Пока нет опубликованных записей в этой категории."}</p>}
       <div className="flex flex-col gap-6">
         {visible.map((release) => {
           const shown = open === release.version;
@@ -33,7 +33,7 @@ export function ReleaseList({ releases, filters = false }: { releases: Release[]
               <div className="grid gap-4 md:grid-cols-[180px_1fr_auto] md:items-start">
                 <div>
                   <p className="pixel text-3xl">v{release.version}</p>
-                  {release.date && <p className="mono muted text-xs">{formatDate(release.date)}</p>}
+                  {release.date && <p className="mono muted text-xs">{formatDate(release.date, english)}</p>}
                 </div>
                 <div>
                   <p>{release.summary}</p>
@@ -46,7 +46,7 @@ export function ReleaseList({ releases, filters = false }: { releases: Release[]
                   </div>
                 </div>
                 {present.length > 0 && <button type="button" className="btn btn-ghost btn-sm" aria-expanded={shown} onClick={() => setOpen(shown ? null : release.version)}>
-                  Подробнее <ChevronDown size={16} className={shown ? "rotate-180" : ""} />
+                  {english ? "Details" : "Подробнее"} <ChevronDown size={16} className={shown ? "rotate-180" : ""} />
                 </button>}
               </div>
               {shown && (
@@ -59,7 +59,7 @@ export function ReleaseList({ releases, filters = false }: { releases: Release[]
                       </div>
                     ))
                   ) : (
-                    <p className="muted text-sm">Подробный список изменений ещё не опубликован.</p>
+                    <p className="muted text-sm">{english ? "The detailed changelog has not been published yet." : "Подробный список изменений ещё не опубликован."}</p>
                   )}
                 </div>
               )}

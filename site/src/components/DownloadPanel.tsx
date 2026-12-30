@@ -1,19 +1,21 @@
 import { Download, Info } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 import downloads from "@/config/downloads.json";
+import { requirementsEn } from "@/config/en";
 import { formatDate } from "@/lib/releases";
 import { LogoMark } from "./PixelArt";
 import { Card } from "./ui";
 
-export function DownloadPanel() {
+export function DownloadPanel({ english = false }: { english?: boolean }) {
+  const t = (ru: string, en: string) => english ? en : ru;
   const { portable, installer } = downloads;
   const url = siteConfig.downloadUrl;
   const facts = [
-    ["Версия", downloads.version],
-    ["Система", `${portable.os} ${portable.arch}`],
-    ["Тип", portable.type],
-    ["Формат", portable.format],
-    ...(downloads.releaseDate ? [["Дата релиза", formatDate(downloads.releaseDate)]] : []),
+    [t("Версия", "Version"), downloads.version],
+    [t("Система", "System"), `${portable.os} ${portable.arch}`],
+    [t("Тип", "Type"), portable.type],
+    [t("Формат", "Format"), portable.format],
+    ...(downloads.releaseDate ? [[t("Дата релиза", "Release date"), formatDate(downloads.releaseDate, english)]] : []),
   ];
 
   return (
@@ -25,7 +27,7 @@ export function DownloadPanel() {
             <h3 className="pixel text-2xl md:text-3xl">VELTRIX Launcher</h3>
           </div>
           {!siteConfig.microsoftAuth && (
-            <p className="notice mt-4"><Info size={16} /> Вход через Microsoft и запуск игры проходят проверку. Для игры необходима лицензия Java Edition.</p>
+            <p className="notice mt-4"><Info size={16} /> {t("Вход через Microsoft и запуск игры проходят проверку. Для игры необходима лицензия Java Edition.", "Microsoft sign-in and game launch are being tested. A Java Edition license is required to play.")}</p>
           )}
           <dl className="facts mt-6">
             {facts.map(([name, value]) => (
@@ -43,21 +45,21 @@ export function DownloadPanel() {
             ) : (
               <>
                 <p className="notice mb-4" role="status">
-                  <Info size={16} /> Публичной сборки для скачивания пока нет.
+                  <Info size={16} /> {t("Публичной сборки для скачивания пока нет.", "No public build is available for download yet.")}
                 </p>
-                <a className="btn btn-primary" href={siteConfig.repoUrl}>Проект на GitHub</a>
+                <a className="btn btn-primary" href={siteConfig.repoUrl}>{t("Проект на GitHub", "Project on GitHub")}</a>
               </>
             )}
           </div>
           <p className="muted mt-4 text-sm">
-            Это переносная версия: внутри ZIP лежит исполняемый файл лаунчера, установка не нужна.
+            {t("Это переносная версия: внутри ZIP лежит исполняемый файл лаунчера, установка не нужна.", "This is a portable version: the ZIP contains the launcher executable and does not require installation.")}
           </p>
-          {installer.url && <a className="underline" href={installer.url}>Скачать установщик ({installer.format})</a>}
+          {installer.url && <a className="underline" href={installer.url}>{t("Скачать установщик", "Download installer")} ({installer.format})</a>}
         </div>
         <div>
-          <h4 className="pixel text-lg">Системные требования</h4>
+          <h4 className="pixel text-lg">{t("Системные требования", "System requirements")}</h4>
           <ul className="blocks mt-4">
-            {downloads.requirements.map((r) => <li key={r}>{r}</li>)}
+            {(english ? requirementsEn : downloads.requirements).map((r) => <li key={r}>{r}</li>)}
           </ul>
         </div>
       </div>

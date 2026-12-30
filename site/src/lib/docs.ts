@@ -4,8 +4,8 @@ import path from "node:path";
 export type Doc = { id: string; title: string; body: string };
 
 /** Разделы в docs.md начинаются со строки "# Название {id}" */
-export function getDocs(): Doc[] {
-  const source = readFileSync(path.join(process.cwd(), "src/content/docs.md"), "utf8");
+export function getDocs(english = false): Doc[] {
+  const source = readFileSync(path.join(process.cwd(), english ? "src/content/docs.en.md" : "src/content/docs.md"), "utf8");
   return source
     .split(/^# /m)
     .filter((part) => part.trim())

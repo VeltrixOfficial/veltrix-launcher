@@ -20,7 +20,7 @@ function inline(text: string): ReactNode[] {
 const cells = (line: string) => line.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
 const special = /^(#{2,3} |```|\||> |- |\d+\. |!\[)/;
 
-export function Markdown({ source }: { source: string }) {
+export function Markdown({ source, english = false }: { source: string; english?: boolean }) {
   const lines = source.split(/\r?\n/);
   const out: ReactNode[] = [];
   let i = 0;
@@ -63,7 +63,7 @@ export function Markdown({ source }: { source: string }) {
       if (kind) quote.shift();
       out.push(
         <aside key={key} className={kind === "WARNING" ? "callout callout-warn" : "callout"}>
-          <b>{kind === "WARNING" ? "Внимание" : "Заметка"}</b>
+          <b>{kind === "WARNING" ? (english ? "Warning" : "Внимание") : (english ? "Note" : "Заметка")}</b>
           <p>{inline(quote.join(" "))}</p>
         </aside>,
       );

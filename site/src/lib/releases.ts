@@ -1,4 +1,5 @@
 import local from "@/config/releases.json";
+import localEn from "@/config/releases.en.json";
 import { siteConfig } from "@/config/site.config";
 
 export type Category = "new" | "improvements" | "fixes";
@@ -16,9 +17,9 @@ export const categoryLabels: Record<Category, string> = {
   fixes: "Fixes",
 };
 
-export function formatDate(date: string | null) {
-  if (!date) return "Дата не указана";
-  return new Date(date).toLocaleDateString("ru-RU", {
+export function formatDate(date: string | null, english = false) {
+  if (!date) return english ? "Date not specified" : "Дата не указана";
+  return new Date(date).toLocaleDateString(english ? "en-US" : "ru-RU", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -57,7 +58,7 @@ function fromGitHub(item: GitHubRelease): Release {
   };
 }
 
-export async function getReleases(): Promise<Release[]> {
+export async function getReleases(english = false): Promise<Release[]> {
   if (siteConfig.githubRepo) {
     try {
       const res = await fetch(`https://api.github.com/repos/${siteConfig.githubRepo}/releases`, {
@@ -73,5 +74,5 @@ export async function getReleases(): Promise<Release[]> {
       // GitHub недоступен: показываем локальный releases.json
     }
   }
-  return newestFirst(local as Release[]);
+  return newestFirst((english ? localEn : local) as Release[]);
 }

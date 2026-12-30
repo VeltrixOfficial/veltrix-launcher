@@ -1,0 +1,37 @@
+[
+  {
+    "version": "0.9.4",
+    "date": null,
+    "summary": "Festive Windows x64 test beta. No public download is available yet.",
+    "changes": {
+      "new": [
+        "Animated New Year welcome screen and greeting.",
+        "Replay the festive welcome screen from settings."
+      ],
+      "improvements": [
+        "Festive appearance and an alternate welcome screen for low-spec PCs."
+      ]
+    }
+  },
+  {
+    "version": "0.6.1",
+    "date": null,
+    "summary": "Windows x64 beta. Microsoft sign-in and automatic updates repository were not yet configured.",
+    "changes": {
+      "new": [
+        "Separate VELTRIX display names and Minecraft usernames.",
+        "Performance modes and installed Java checks."
+      ],
+      "improvements": [
+        "Per-profile memory, resolution and server settings.",
+        "Game file verification and repair."
+      ]
+    }
+  },
+  {
+    "version": "0.2.1",
+    "date": null,
+    "summary": "Windows x64 beta with settings and game version/server selection. Microsoft sign-in was not yet configured.",
+    "changes": {}
+  }
+]
