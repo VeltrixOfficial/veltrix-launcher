@@ -52,11 +52,11 @@ export const features: { title: string; text: string; icon: IconName; status: St
 ];
 
 const screenshots = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/screenshots";
-export const launcherPreview = `${screenshots}/inside-0.5.0.png`;
+export const launcherPreview = `${screenshots}/inside-0.9.3.png`;
 
 // Показываем только загруженные скриншоты. Файлы кладите в public/images/screenshots.
 export const gallery = [
-  { title: "Главный экран · Предпросмотр интерфейса 0.5.0", src: launcherPreview },
+  { title: "Главный экран · Новогодний интерфейс 0.9.3 Beta", src: launcherPreview },
   { title: "Выбор сервера", src: "" },
   { title: "Выбор сборки", src: "" },
   { title: "Выбор версии", src: "" },

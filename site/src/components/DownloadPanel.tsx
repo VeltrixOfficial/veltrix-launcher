@@ -25,7 +25,7 @@ export function DownloadPanel() {
             <h3 className="pixel text-2xl md:text-3xl">VELTRIX Launcher</h3>
           </div>
           {!siteConfig.microsoftAuth && (
-            <p className="notice mt-4"><Info size={16} /> В этой сборке вход через Microsoft и запуск игры пока недоступны.</p>
+            <p className="notice mt-4"><Info size={16} /> Вход через Microsoft и запуск игры проходят проверку. Для игры необходима лицензия Java Edition.</p>
           )}
           <dl className="facts mt-6">
             {facts.map(([name, value]) => (

@@ -34,19 +34,19 @@ export default function Page() {
           <figure className="min-w-0">
             <Card className="p-2">
               <a href={gallery[0].src} aria-label="Open the full VELTRIX screenshot">
-                <img width={1244} height={773} className="h-auto w-full" src={gallery[0].src} alt="VELTRIX home screen with the version selector, Play button and black hole wallpaper" />
+                <img width={1260} height={810} className="h-auto w-full" src={gallery[0].src} alt="VELTRIX home screen with the version selector, Play button and festive winter wallpaper" />
               </a>
             </Card>
-            <figcaption className="muted mt-4 text-sm">Interface preview · v0.5.0 · Russian UI · “Гость” is the default display name</figcaption>
+            <figcaption className="muted mt-4 text-sm">Festive interface preview · v0.9.3 Beta · Russian UI · “Гость” is the default display name</figcaption>
           </figure>
         </div>
       </section>
       <section className="wrap py-12" id="authentication">
         <p className="eyebrow">MINECRAFT SERVICES</p>
         <h2 className="pixel text-3xl font-bold md:text-4xl">Sign-in and license checks</h2>
-        <p className="mt-4 max-w-3xl"><strong>Development status.</strong> Beta {siteConfig.version} includes the sign-in code but has no Microsoft application ID configured. New sign-ins and gameplay are unavailable in that build. No public download is available yet. The screenshot shows the earlier v0.5.0 interface.</p>
+        <p className="mt-4 max-w-3xl"><strong>Development status.</strong> Beta {siteConfig.version} is a private test build with Microsoft sign-in configured for testing. End-to-end sign-in and gameplay on Windows have not yet been confirmed. No public download is available yet. The screenshot shows the festive v0.9.3 Beta interface.</p>
         <p className="mt-3 max-w-3xl"><strong>Guest access.</strong> You can manage profiles, prepare game files and change the name shown in VELTRIX before signing in. That name never replaces your Minecraft identity. A guest cannot launch a single-player game or join a server through VELTRIX.</p>
-        <p className="muted mt-3 max-w-3xl">The steps below describe how sign-in is designed to work once configured. End-to-end testing with Minecraft Services is still pending. The launcher uses the OAuth 2.0 device code flow and requests <code>XboxLive.signin</code> for Xbox authentication and <code>offline_access</code> to renew the session. Session renewal does not enable offline play.</p>
+        <p className="muted mt-3 max-w-3xl">The steps below describe how sign-in is designed to work. End-to-end testing with Minecraft Services is still pending. The launcher uses the OAuth 2.0 device code flow and requests <code>XboxLive.signin</code> for Xbox authentication and <code>offline_access</code> to renew the session. Session renewal does not enable offline play.</p>
         <ol className="mt-8 grid gap-6 lg:grid-cols-3">
           {checks.map(([heading, detail, endpoint], i) => (
             <li key={heading} className="vx-card flex min-w-0 flex-col p-6">
