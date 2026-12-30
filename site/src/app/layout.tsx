@@ -3,7 +3,9 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { siteConfig } from "@/config/site.config";
+import { WinterDecor } from "@/components/Winter";
 import "./globals.css";
+import "./winter/theme.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -36,6 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <Header />
+        <WinterDecor />
         <main>{children}</main>
         <Footer />
       </body>

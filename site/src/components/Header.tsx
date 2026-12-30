@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { englishNav, isEnglish, mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site.config";
-import { LogoMark } from "./PixelArt";
+import { SnowSwitch } from "./Winter";
 
 function toggleTheme() {
   const root = document.documentElement;
@@ -43,7 +43,7 @@ export function Header() {
     <header className="site-header" lang={lang}>
       <div className="wrap flex h-16 items-center justify-between gap-3">
         <Link href={english ? "/en" : "/"} className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <LogoMark size={30} />
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/festive-mark.svg`} alt="" width="38" height="38" />
           <span className="pixel text-xl font-bold tracking-wide">{siteConfig.name}</span>
         </Link>
         <nav className="hidden gap-6 lg:flex" aria-label={english ? "Main navigation" : "Основная навигация"}>{links}</nav>
@@ -52,6 +52,7 @@ export function Header() {
             <span className="hidden sm:inline">{english ? "Русский" : "English"}</span>
             <span className="sm:hidden">{english ? "RU" : "EN"}</span>
           </Link>
+          <SnowSwitch english={english} />
           <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={english ? "Toggle theme" : "Переключить тему"}>
             <Sun size={18} className="only-dark" />
             <Moon size={18} className="only-light" />

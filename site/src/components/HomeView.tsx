@@ -1,11 +1,11 @@
 import { ArrowRight, BookOpen, GitBranch, ShieldCheck, LifeBuoy } from "lucide-react";
 import Link from "next/link";
 import faq from "@/config/faq.json";
-import { features, launcherPreview, panels, siteConfig, statusLabels } from "@/config/site.config";
+import { features, panels, siteConfig, statusLabels } from "@/config/site.config";
 import type { Release } from "@/lib/releases";
 import { DownloadPanel } from "./DownloadPanel";
 import { Gallery } from "./Gallery";
-import { Landscape, LogoMark, PixelIcon } from "./PixelArt";
+import { PixelIcon } from "./PixelArt";
 import { ReleaseList } from "./ReleaseList";
 import { Reveal } from "./Reveal";
 import { Card, Section } from "./ui";
@@ -20,41 +20,37 @@ const projectLinks = [
 export function HomeView({ releases }: { releases: Release[] }) {
   return (
     <>
-      <section className="hero">
-        <Landscape className="hero-bg" />
-        <div className="wrap relative grid items-center gap-10 pb-40 pt-12 md:pb-56 lg:grid-cols-[1fr_1.1fr] lg:pt-20">
-          <div className="min-w-0">
-            <p className="eyebrow">VELTRIX LAUNCHER</p>
-            <h1 className="hero-title">
-              YOUR GAME.<br />YOUR RULES.<br /><span>YOUR VELTRIX.</span>
-            </h1>
-            <p className="lead mt-6 max-w-xl">{siteConfig.description}</p>
+      <section className="new-year" data-theme="dark">
+        <img className="village" src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/yule.png`} fetchPriority="high" alt="" />
+        <div className="wrap winter-intro">
+          <div className="winter-copy">
+            <p className="greeting">С Новым годом!</p>
+            <h1>VELTRIX</h1>
+            <p className="winter-lead">Лаунчер Minecraft: Java Edition для Windows</p>
+            <p className="winter-meta">
+              <strong>{siteConfig.stage} {siteConfig.version}</strong>
+              <span>{siteConfig.platform}</span>
+              <span>{siteConfig.arch}</span>
+            </p>
+            <div className="winter-actions">
+              <Link href="/download" className="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                  <path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z" />
+                </svg>
+                {siteConfig.downloadUrl ? "Скачать VELTRIX" : "Версия для Windows"}
+              </Link>
+              <Link href="/#features" className="btn btn-ghost">Возможности <ArrowRight size={17} /></Link>
+            </div>
             {!siteConfig.microsoftAuth && (
-              <p className="mt-4 max-w-xl text-sm">
+              <p className="winter-notice">
                 В бета-версии {siteConfig.version} вход через Microsoft и запуск игры пока недоступны.{" "}
                 <Link className="underline" href="/docs#microsoft">Подробнее</Link>
               </p>
             )}
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/download" className="btn btn-primary">{siteConfig.downloadUrl ? "Скачать VELTRIX" : "Версия для Windows"}</Link>
-              <Link href="/#features" className="btn btn-ghost">Возможности <ArrowRight size={18} /></Link>
-            </div>
-            <ul className="mt-8 flex flex-wrap gap-2">
-              {[`Version ${siteConfig.version}`, siteConfig.platform, siteConfig.arch, siteConfig.stage].map((t) => (
-                <li key={t} className="chip">{t}</li>
-              ))}
-            </ul>
-            <p className="mt-5 text-sm">Независимый проект {siteConfig.publisher}. Не является официальным продуктом Minecraft. Не связан с Mojang или Microsoft и не одобрен ими.</p>
-          </div>
-          <div className="hero-window">
-            <div className="hero-cube"><LogoMark size={56} /></div>
-            <Card className="p-2">
-              <img src={launcherPreview} alt="Главный экран VELTRIX 0.5.0" />
-            </Card>
-            <p className="muted mt-4 text-sm">Скриншот интерфейса 0.5.0</p>
           </div>
         </div>
       </section>
+      <p className="wrap muted py-5 text-sm">Независимый проект {siteConfig.publisher}. Не является официальным продуктом Minecraft. Не связан с Mojang или Microsoft и не одобрен ими.</p>
 
       <Section title="WHAT IS VELTRIX?" text={siteConfig.about}>
         <Reveal className="grid gap-7 md:grid-cols-3">

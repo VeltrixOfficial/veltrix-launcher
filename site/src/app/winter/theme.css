@@ -1,0 +1,137 @@
+@font-face {
+  font-family: "Marck Script";
+  src: url("./MarckScript.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Unbounded";
+  src: url("./Unbounded.ttf") format("truetype");
+  font-display: swap;
+}
+
+[data-theme="dark"] {
+  --bg: #061324; --bg-2: #0a1c32; --surface: #102844;
+  --text: #f2f7ff; --muted: #b6cbe2; --line: #b0dbff35;
+  --accent: #ffce75; --accent-strong: #ffbf54; --accent-edge: #ac6016;
+  --on-accent: #291907; --edge: #030d1a;
+}
+[data-theme="light"] {
+  --bg: #ecf6ff; --bg-2: #f9fcff; --surface: #fff;
+  --text: #10243b; --muted: #405a74; --line: #45698b43;
+  --accent: #905003; --accent-strong: #914b07; --accent-edge: #603104;
+  --on-accent: white; --edge: #cadaea;
+}
+.site-header { background: var(--bg); }
+.site-header > .wrap:first-child { height: 72px; }
+.site-header .pixel, .site-footer .pixel { font: 1rem Unbounded, sans-serif; letter-spacing: .04em; }
+.site-header .btn, .icon-btn { border-radius: 10px; box-shadow: none; }
+.site-header .btn:hover, .snow-switch[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
+.nav-link[aria-current=page] { color: var(--accent); }
+.page-head, .site-footer {
+  background: radial-gradient(ellipse at 85% 0, #3ddfdc15, transparent 65%), var(--bg-2);
+}
+.h-section::after { content: " ✦"; color: var(--accent); font-size: .56em; vertical-align: middle; }
+
+/* These layers never intercept clicks. The lights follow the header in the page flow. */
+.winter-decor { position: relative; z-index: 20; height: 0; pointer-events: none; }
+.winter-lights {
+  height: 60px; background: url("./lights.svg") repeat-x center top;
+  filter: drop-shadow(0 1px 5px #ffb82bde) drop-shadow(0 2px 10px #ffc65d65);
+  animation: candle 3s ease-in-out infinite alternate;
+}
+.winter-snow { position: fixed; inset: 0; overflow: hidden; }
+.winter-snow::before, .winter-snow::after {
+  content: ""; position: absolute; inset: -340px -80px 0;
+  background: url("./snow.svg"); opacity: .48;
+  animation: fall 12s linear infinite;
+}
+.winter-snow::after {
+  background-size: 230px; opacity: .33;
+  animation: flurry 16s linear infinite;
+}
+@keyframes fall { to { transform: translate(60px,340px); } }
+@keyframes flurry { to { transform: translate(-45px,230px); } }
+@keyframes candle { from { opacity: .78; } to { opacity: 1; } }
+.winter-paused .winter-snow::before, .winter-paused .winter-snow::after,
+.winter-paused .winter-lights { animation-play-state: paused; }
+[data-snow=off] .winter-decor { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .snow-switch, .winter-snow { display: none; }
+  .winter-decor { display: block !important; }
+}
+.new-year {
+  position: relative; isolation: isolate; color: var(--text); overflow: hidden;
+  background: #041224; border-bottom: 1px solid #ffcc6940;
+}
+.village {
+  position: absolute; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; object-position: 64% 16%;
+}
+.new-year::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg, #031020e6 0%, #041328ab 31%, transparent 65%),
+              linear-gradient(0deg,#041224ef, transparent 20%);
+}
+.winter-intro {
+  display: flex; align-items: center; padding-block: 94px 72px;
+  min-height: clamp(640px, calc(100svh - 72px), 960px);
+}
+.winter-copy { width: min(52%, 625px); }
+.greeting {
+  color: #ffda8b; font: clamp(36px,4.1vw,64px)/1 "Marck Script",cursive;
+  transform-origin: left; transform: rotate(-4deg); text-shadow: 0 2px 24px #ffb13166;
+}
+.greeting::after { content: "✦"; font: .5em serif; margin-left: .4em; vertical-align: top; }
+.new-year h1 {
+  font: clamp(4rem, 8.3vw, 7.15rem)/1.1 Unbounded, sans-serif; letter-spacing: -.055em;
+  background: linear-gradient(#fff 38%, #aecfec); color: transparent; background-clip: text;
+}
+.winter-lead { font-size: clamp(17px,1.58vw,23px); margin-block: 12px 20px; text-wrap: balance; }
+.winter-meta, .winter-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.winter-meta { color: #c1d5e9; font-size: 14px; }
+.winter-meta strong { color: var(--accent); }
+.winter-meta span::before { content: "·"; margin-right: 14px; }
+.winter-actions { margin-top: 30px; }
+.winter-actions .btn { border-radius: 12px; min-height: 54px; padding-inline: 22px; font-size: 16px; }
+.winter-actions .btn-primary {
+  background: linear-gradient(110deg,#ffe6a5,#ffb644);
+  box-shadow: 0 5px 30px #ffa02830, inset 0 1px #fff3ca;
+}
+.winter-actions .btn-ghost { background: #0b2037bd; box-shadow: none; }
+.winter-actions .btn:hover { transform: translateY(-2px); border-color: #ffdc92; }
+.winter-notice { margin-top: 23px; max-width: 430px; font-size: 14px; color: #bcd1ea; }
+.winter-notice a { color: #fff; text-underline-offset: 3px; }
+@media (min-width: 1024px) and (max-width: 1150px) {
+  .site-header nav { gap: 12px; }
+  .nav-link { font-size: .86rem; }
+}
+@media (max-width: 1199px) {
+  .winter-intro { padding-inline: 5vw; }
+  .winter-copy { width: 55%; }
+  .winter-actions .btn { padding-inline: 16px; font-size: 14px; }
+}
+@media (max-width: 850px) {
+  .winter-lights { background-size: 270px auto; }
+  .village { top: 0; height: clamp(350px,76vw,515px); object-position: 92% 38%; }
+  .new-year::before {
+    height: clamp(350px,76vw,515px);
+    background: linear-gradient(to bottom,transparent 58%,#041224 100%);
+  }
+  .winter-intro { padding-block: clamp(284px,62vw,420px) 48px; min-height: 0; justify-content: center; }
+  .winter-copy { width: 100%; text-align: center; }
+  .winter-meta, .winter-actions { justify-content: center; }
+  .greeting { transform-origin: center; margin-bottom: 8px; }
+  .new-year h1 { font-size: min(16vw,96px); }
+  .winter-notice { margin-inline: auto; }
+}
+@media (max-width: 520px) {
+  .site-header > .wrap:first-child { height: 62px; gap: 4px; padding-inline: 10px; }
+  .site-header .pixel { font-size: 13px; }
+  .site-header .btn-sm { padding-inline: 10px; }
+  .site-header .icon-btn { width: 34px; }
+  .site-header .flex { gap: 6px; }
+  .winter-actions { gap: 10px; margin-top: 23px; }
+  .winter-actions .btn { width: 100%; font-size: 16px; min-height: 48px; }
+  .winter-meta { gap: 8px; font-size: 13px; }
+  .winter-meta span::before { margin-right: 8px; }
+}

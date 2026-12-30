@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="60" viewBox="0 0 424 60">
+  <defs>
+    <g id="lamp">
+      <path d="M-3 0H3V7H-3Z" fill="#192d36"/>
+      <ellipse cy="10" rx="4" ry="6"/>
+      <ellipse cy="10" rx="2" ry="4" fill="white" opacity=".8"/>
+    </g>
+  </defs>
+  <path d="M0 1 Q212 53 424 1" stroke="#041729" stroke-width="2" fill="none"/>
+  <use href="#lamp" x="24" y="6" fill="#ffb632"/>
+  <use href="#lamp" x="71" y="15" fill="#ff6852"/>
+  <use href="#lamp" x="118" y="22" fill="#ffcf60"/>
+  <use href="#lamp" x="165" y="26" fill="#5edcff"/>
+  <use href="#lamp" x="212" y="27" fill="#ffc346"/>
+  <use href="#lamp" x="259" y="26" fill="#ff7356"/>
+  <use href="#lamp" x="306" y="22" fill="#ffce54"/>
+  <use href="#lamp" x="353" y="15" fill="#71efff"/>
+  <use href="#lamp" x="400" y="6" fill="#ffc141"/>
+</svg>

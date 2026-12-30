@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { englishNav, footerNav, isEnglish } from "@/config/navigation";
 import { siteConfig } from "@/config/site.config";
-import { LogoMark } from "./PixelArt";
+
 
 export function Footer() {
   const english = isEnglish(usePathname());
@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="site-footer" lang={english ? "en" : "ru"}>
       <div className="wrap flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <LogoMark size={26} />
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/festive-mark.svg`} alt="" width="32" height="32" />
           <span className="pixel text-lg">{siteConfig.name}</span>
           <span className="mono muted text-xs">v{siteConfig.version} · {siteConfig.stage}</span>
         </div>
