@@ -4,7 +4,7 @@ import Link from "next/link";
 import { DownloadPanel } from "@/components/DownloadPanel";
 import { Card, PageHead } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Версия для Windows", description: "Статус бета-версии и системные требования VELTRIX Launcher для Windows x64." };
+export const metadata: Metadata = { title: "Версия для Windows", description: "Статус версии и системные требования VELTRIX Launcher для Windows x64." };
 
 const steps = [
   ["01", "Скачайте ZIP", "Portable-архив для Windows x64."],

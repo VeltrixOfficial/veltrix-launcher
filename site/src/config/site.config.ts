@@ -13,7 +13,7 @@ export const siteConfig = {
   about:
     "Для игры потребуется личный аккаунт Microsoft с лицензией Minecraft: Java Edition. Лаунчер проверяет право на игру через Minecraft Services. Запуск без авторизации не предусмотрен.",
   version: downloads.version,
-  stage: "Beta",
+  stage: "Release",
   platform: "Windows 10 / 11",
   downloadUrl: process.env.VELTRIX_DOWNLOAD_URL || downloads.portable.url,
   arch: "x64",
@@ -52,11 +52,11 @@ export const features: { title: string; text: string; icon: IconName; status: St
 ];
 
 const screenshots = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/screenshots";
-export const launcherPreview = `${screenshots}/inside-0.9.3.png`;
+export const launcherPreview = `${screenshots}/inside-1.0.png`;
 
 // Показываем только загруженные скриншоты. Файлы кладите в public/images/screenshots.
 export const gallery = [
-  { title: "Главный экран · Новогодний интерфейс 0.9.3 Beta", src: launcherPreview },
+  { title: "Главный экран · Новогодний интерфейс 1.0", src: launcherPreview },
   { title: "Выбор сервера", src: "" },
   { title: "Выбор сборки", src: "" },
   { title: "Выбор версии", src: "" },

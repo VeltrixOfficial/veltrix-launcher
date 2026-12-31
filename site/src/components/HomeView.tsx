@@ -47,7 +47,7 @@ export function HomeView({ releases, english = false }: { releases: Release[]; e
             </div>
             {!siteConfig.microsoftAuth && (
               <p className="winter-notice">
-                {t(`В бета-версии ${siteConfig.version} вход через Microsoft и запуск игры проходят проверку. Для игры необходима лицензия Java Edition.`, `Microsoft sign-in and game launch are being tested in ${siteConfig.version} Beta. Playing requires a Java Edition license.`)}{" "}
+                {t(`В версии ${siteConfig.version} вход через Microsoft и запуск игры проходят проверку. Для игры необходима лицензия Java Edition.`, `Microsoft sign-in and game launch are being tested in version ${siteConfig.version}. Playing requires a Java Edition license.`)}{" "}
                 <Link className="underline" href={`${prefix}/docs#microsoft`}>{t("Подробнее", "Learn more")}</Link>
               </p>
             )}

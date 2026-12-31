@@ -8,7 +8,7 @@ import { Card } from "./ui";
 export function Gallery({ english = false }: { english?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<(typeof gallery)[number] | null>(null);
-  const available = gallery.filter(item => item.src).map((item, i) => ({...item, title: english && i === 0 ? "Home screen · Festive interface 0.9.3 Beta (Russian UI)" : item.title}));
+  const available = gallery.filter(item => item.src).map((item, i) => ({...item, title: english && i === 0 ? "Home screen · Festive interface 1.0 (Russian UI)" : item.title}));
   return (
     <>
       <div className={available.length === 1 ? "mx-auto max-w-4xl" : "grid gap-6 sm:grid-cols-2"}>

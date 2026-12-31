@@ -4,7 +4,7 @@ import Link from "next/link";
 import { DownloadPanel } from "@/components/DownloadPanel";
 import { Card, PageHead } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Windows version", description: "VELTRIX Launcher beta status and Windows x64 system requirements." };
+export const metadata: Metadata = { title: "Windows version", description: "VELTRIX Launcher release status and Windows x64 system requirements." };
 
 const steps = [
   ["01", "Download ZIP", "Portable archive for Windows x64."],

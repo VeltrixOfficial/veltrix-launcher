@@ -1,6 +1,6 @@
 {
-  "version": "0.9.4",
-  "releaseDate": null,
+  "version": "1.0",
+  "releaseDate": "2026-12-31",
   "portable": {
     "os": "Windows",
     "arch": "x64",

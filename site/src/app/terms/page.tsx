@@ -5,7 +5,7 @@ import { PageHead } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Пользовательское соглашение" };
 
-const text = `## Beta-версия
+const text = `## VELTRIX Launcher
 
 VELTRIX Launcher находится в разработке и предоставляется «как есть». Возможны ошибки. Сохраняйте копии важных миров и настроек.
 

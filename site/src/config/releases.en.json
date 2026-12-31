@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.0",
+    "date": "2026-12-31",
+    "summary": "The first VELTRIX release for Windows x64.",
+    "changes": {
+      "new": [
+        "Russian and English interface.",
+        "Festive design and a first-launch animation.",
+        "Manage Minecraft versions and modpacks."
+      ],
+      "improvements": [
+        "Modpack deletion with confirmation and world protection.",
+        "Performance settings and launcher customization."
+      ]
+    }
+  },
+  {
     "version": "0.9.4",
     "date": null,
     "summary": "Festive Windows x64 test beta. No public download is available yet.",

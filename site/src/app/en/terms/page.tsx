@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site.config";
 
 export const metadata = { title: "Terms of use", description: "Conditions for using VELTRIX Launcher and the game license requirement." };
 
-const text = `## Beta software
+const text = `## VELTRIX Launcher
 
 VELTRIX Launcher is under development and provided as is. You may encounter errors. Back up important worlds and settings before testing a build.
 
