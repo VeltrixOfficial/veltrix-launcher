@@ -1,7 +1,7 @@
 :HL["/veltrix-launcher/_next/static/css/a2ec72e27b47ed91.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Pixelify+Sans:wght@500;600;700&display=swap","style"]
-:HL["/veltrix-launcher/images/screenshots/inside-0.9.3.png","image"]
+:HL["/veltrix-launcher/images/screenshots/inside-1.0.png","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"authentication","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"en","h":64,"c":"$Q2"}]]
-0:{"b":"L0rInD3JN1ruuaOdr8JM0","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"a3Hb5Ltk-JYjMc53V4X9C","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
