@@ -16,6 +16,7 @@ export const siteConfig = {
   stage: "Release",
   platform: "Windows 10 / 11",
   downloadUrl: process.env.VELTRIX_DOWNLOAD_URL || downloads.portable.url,
+  hasDownload: Boolean(process.env.VELTRIX_DOWNLOAD_URL || downloads.portable.url || downloads.installer.url),
   arch: "x64",
   /** "owner/repo": если заполнить, релизы берутся из GitHub Releases */
   githubRepo: "",
@@ -23,12 +24,13 @@ export const siteConfig = {
   microsoftAuth: false,
 };
 
-export type Status = "ready" | "dev" | "planned";
+export type Status = "ready" | "dev" | "planned" | "unavailable";
 
 export const statusLabels: Record<Status, string> = {
   ready: "Available",
   dev: "In Development",
   planned: "Planned",
+  unavailable: "Temporarily unavailable",
 };
 
 export type IconName = "server" | "version" | "build" | "settings" | "update" | "mods" | "friends" | "workshop";
@@ -39,16 +41,18 @@ export const panels: { title: string; text: string; icon: IconName }[] = [
   { title: "YOUR BUILD", text: "Управление игровыми сборками.", icon: "build" },
 ];
 
+export const statusLabelsRu: Record<Status, string> = { ready: "Доступно", dev: "В разработке", planned: "Запланировано", unavailable: "Временно недоступно" };
+
 // Меняйте status, когда функция действительно заработает в релизе.
 export const features: { title: string; text: string; icon: IconName; status: Status }[] = [
   { title: "Выбор сервера", text: "Подключение выбирается прямо на главном экране.", icon: "server", status: "ready" },
   { title: "Версии Minecraft", text: "Нужная версия игры перед запуском.", icon: "version", status: "ready" },
   { title: "Сборки", text: "Отдельные игровые профили под разные задачи.", icon: "build", status: "ready" },
   { title: "Настройки", text: "Параметры запуска и лаунчера в одном разделе.", icon: "settings", status: "ready" },
-  { title: "Обновления", text: "Обновление лаунчера без ручной замены файлов.", icon: "update", status: "dev" },
+  { title: "Обновления", text: "Обновление лаунчера без ручной замены файлов.", icon: "update", status: "ready" },
   { title: "Моды", text: "Добавление и отключение локальных модов в профиле.", icon: "mods", status: "ready" },
-  { title: "Друзья", text: "Список друзей для совместной игры.", icon: "friends", status: "dev" },
-  { title: "Мастерская", text: "Раздел для оформления и своих дополнений.", icon: "workshop", status: "dev" },
+  { title: "Друзья", text: "Список друзей для совместной игры.", icon: "friends", status: "unavailable" },
+  { title: "Мастерская", text: "Раздел для оформления и своих дополнений.", icon: "workshop", status: "ready" },
 ];
 
 const screenshots = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/screenshots";

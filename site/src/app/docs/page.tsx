@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Документация", descripti
 export default function Page() {
   return (
     <>
-      <PageHead eyebrow="DOCS" title="ДОКУМЕНТАЦИЯ" />
+      <PageHead eyebrow="РУКОВОДСТВО" title="ДОКУМЕНТАЦИЯ" />
       <DocsView docs={getDocs()} />
     </>
   );

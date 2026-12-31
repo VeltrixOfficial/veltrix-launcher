@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Обновления", description: 
 export default async function Page() {
   return (
     <>
-      <PageHead eyebrow="CHANGELOG" title="ИСТОРИЯ ВЕРСИЙ" text="Здесь перечислены сборки в разработке. Публичный релиз пока не опубликован." />
+      <PageHead eyebrow="ОБНОВЛЕНИЯ" title="ИСТОРИЯ ВЕРСИЙ" text="История релизов и изменений VELTRIX." />
       <div className="wrap py-12">
         <ReleaseList releases={await getReleases()} filters />
       </div>

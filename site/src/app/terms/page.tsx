@@ -24,7 +24,7 @@ VELTRIX не предоставляет лицензию на игру. Скач
 export default function Page() {
   return (
     <>
-      <PageHead eyebrow="LEGAL" title="СОГЛАШЕНИЕ" />
+      <PageHead eyebrow="ПРАВОВАЯ ИНФОРМАЦИЯ" title="СОГЛАШЕНИЕ" />
       <div className="wrap max-w-3xl py-12"><Publisher /><Markdown source={text} /></div>
     </>
   );

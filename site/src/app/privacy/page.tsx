@@ -34,7 +34,7 @@ VELTRIX хранит на компьютере настройки, профил�
 export default function Page() {
   return (
     <>
-      <PageHead eyebrow="LEGAL" title="КОНФИДЕНЦИАЛЬНОСТЬ" text="Сайт и лаунчер VELTRIX" />
+      <PageHead eyebrow="ПРАВОВАЯ ИНФОРМАЦИЯ" title="КОНФИДЕНЦИАЛЬНОСТЬ" text="Сайт и лаунчер VELTRIX" />
       <div className="wrap max-w-3xl py-12"><Publisher /><Markdown source={text} /></div>
     </>
   );

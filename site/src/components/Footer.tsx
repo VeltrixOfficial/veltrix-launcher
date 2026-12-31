@@ -14,7 +14,7 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/festive-mark.svg`} alt="" width="32" height="32" />
           <span className="pixel text-lg">{siteConfig.name}</span>
-          <span className="mono muted text-xs">v{siteConfig.version} · {siteConfig.stage}</span>
+          <span className="mono muted text-xs">v{siteConfig.version} · {english ? siteConfig.stage : "Релиз"}</span>
         </div>
         <nav className="flex flex-wrap gap-5">
           {(english ? englishFooterNav : footerNav).map((l) => <Link key={l.href} href={l.href} className="nav-link">{l.label}</Link>)}

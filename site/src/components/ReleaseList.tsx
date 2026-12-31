@@ -6,8 +6,10 @@ import { categoryLabels, formatDate, type Category, type Release } from "@/lib/r
 import { Card } from "./ui";
 
 const categories = Object.keys(categoryLabels) as Category[];
+const categoryLabelsRu: Record<Category, string> = { new: "Новое", improvements: "Улучшения", fixes: "Исправления" };
 
 export function ReleaseList({ releases, filters = false, english = false }: { releases: Release[]; filters?: boolean; english?: boolean }) {
+  const labels = english ? categoryLabels : categoryLabelsRu;
   const [filter, setFilter] = useState<Category | "all">("all");
   const [open, setOpen] = useState<string | null>(null);
   const visible = releases.filter((r) => filter === "all" || r.changes[filter]?.length);
@@ -18,7 +20,7 @@ export function ReleaseList({ releases, filters = false, english = false }: { re
         <div className="mb-8 flex flex-wrap gap-2">
           {(["all", ...categories] as const).map((c) => (
             <button key={c} type="button" className="chip chip-btn" aria-pressed={filter === c} onClick={() => setFilter(c)}>
-              {c === "all" ? "All" : categoryLabels[c]}
+              {c === "all" ? (english ? "All" : "Все") : labels[c]}
             </button>
           ))}
         </div>
@@ -39,9 +41,9 @@ export function ReleaseList({ releases, filters = false, english = false }: { re
                   <p>{release.summary}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {present.length ? (
-                      present.map((c) => <span key={c} className="chip">{categoryLabels[c]}</span>)
+                      present.map((c) => <span key={c} className="chip">{labels[c]}</span>)
                     ) : (
-                      <span className="chip">Beta</span>
+                      <span className="chip">{english ? "Beta" : "Бета"}</span>
                     )}
                   </div>
                 </div>
@@ -54,7 +56,7 @@ export function ReleaseList({ releases, filters = false, english = false }: { re
                   {present.length ? (
                     present.map((c) => (
                       <div key={c} className="mb-3">
-                        <p className="pixel">{categoryLabels[c]}</p>
+                        <p className="pixel">{labels[c]}</p>
                         <ul className="blocks mt-2">{release.changes[c]!.map((t) => <li key={t}>{t}</li>)}</ul>
                       </div>
                     ))

@@ -40,7 +40,7 @@ export function DownloadPanel({ english = false }: { english?: boolean }) {
           <div className="mt-6">
             {url ? (
               <a className="btn btn-primary" href={url}>
-                <Download size={18} /> DOWNLOAD FOR WINDOWS
+                <Download size={18} /> {t("СКАЧАТЬ ДЛЯ WINDOWS", "DOWNLOAD FOR WINDOWS")}
               </a>
             ) : (
               <>
