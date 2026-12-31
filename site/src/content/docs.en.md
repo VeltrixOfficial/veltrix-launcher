@@ -1,23 +1,23 @@
 # Getting started {start}
 
-VELTRIX is a Minecraft: Java Edition launcher for Windows. Current version: 1.0. The following explains setup and installation.
+VELTRIX is a Minecraft: Java Edition launcher for Windows. Current version: 1.0.3. The following explains setup and installation.
 
 | Setting | Value |
 |---|---|
 | System | Windows 10 / 11, x64 |
-| Format | Portable ZIP |
+| Format | EXE installer |
 | Status | Release |
 
 ![Festive VELTRIX 1.0 home screen](/images/screenshots/inside-1.0.png)
 
 # Installation {install}
 
-1. After release, download the ZIP from [For Windows](/en/download).
-2. Extract it into a separate folder.
-3. Open **VELTRIX.exe** in that folder.
+1. Download the EXE from [For Windows](/en/download).
+2. Run the installer and follow its instructions.
+3. Open VELTRIX after installation.
 
 > [!WARNING]
-> Do not run the launcher from inside the archive; extract all files first.
+> Only use the installer from the official website.
 
 # First launch {first-launch}
 
@@ -43,7 +43,7 @@ In **Settings**, choose a profile, memory allocation, Java and screen resolution
 
 # Updates {updates}
 
-Download the new portable ZIP after publication and extract it to a new folder. See the [version history](/en/releases).
+For a manual update, download the new installer from the website. See the [version history](/en/releases).
 
 > [!NOTE]
 > In the 0.6.1 build the update repository was not configured.
@@ -52,13 +52,13 @@ Download the new portable ZIP after publication and extract it to a new folder. 
 
 ## The launcher does not open
 
-- Make sure the archive has been completely extracted.
+- Make sure the installation has completed successfully.
 - Check that you have 64-bit Windows 10 or 11.
-- Download the archive again only from the official website.
+- Download the installer again only from the official website.
 
 ## Minecraft does not launch
 
-Microsoft sign-in and game launch are being tested in version 1.0.
+Microsoft sign-in and game launch are being tested in version 1.0.3.
 
 - Check that your profile is installed.
 - Java 17 is required for 1.20.1. Minecraft 1.20.5 and newer require Java 21.
@@ -68,7 +68,7 @@ If the issue persists, remove codes, tokens and personal details from the error 
 
 # Microsoft sign-in {microsoft}
 
-Microsoft sign-in is configured for testing in version 1.0. A signed-in account and valid Java Edition license are required to play. Offline sign-in is not supported.
+Microsoft sign-in is configured for testing in version 1.0.3. A signed-in account and valid Java Edition license are required to play. Offline sign-in is not supported.
 
 When signing in, the launcher displays a device code. Enter it only on Microsoft's website, and only if you initiated the sign-in. Never send it to support.
 

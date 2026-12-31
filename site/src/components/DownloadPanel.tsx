@@ -13,8 +13,8 @@ export function DownloadPanel({ english = false }: { english?: boolean }) {
   const facts = [
     [t("Версия", "Version"), downloads.version],
     [t("Система", "System"), `${portable.os} ${portable.arch}`],
-    [t("Тип", "Type"), portable.type],
-    [t("Формат", "Format"), portable.format],
+    [t("Тип", "Type"), installer.url ? t("Установщик", "Installer") : portable.type],
+    [t("Формат", "Format"), installer.url ? installer.format : portable.format],
     ...(downloads.releaseDate ? [[t("Дата релиза", "Release date"), formatDate(downloads.releaseDate, english)]] : []),
   ];
 
@@ -52,9 +52,9 @@ export function DownloadPanel({ english = false }: { english?: boolean }) {
             )}
           </div>
           <p className="muted mt-4 text-sm">
-            {t("Это переносная версия: внутри ZIP лежит исполняемый файл лаунчера, установка не нужна.", "This is a portable version: the ZIP contains the launcher executable and does not require installation.")}
+            {installer.url ? t("Запустите скачанный EXE и следуйте инструкциям установщика.", "Run the downloaded EXE and follow the installer instructions.") : t("Это переносная версия: внутри ZIP лежит исполняемый файл лаунчера, установка не нужна.", "This is a portable version: the ZIP contains the launcher executable and does not require installation.")}
           </p>
-          {installer.url && <a className="underline" href={installer.url}>{t("Скачать установщик", "Download installer")} ({installer.format})</a>}
+          {portable.url && installer.url && <a className="underline" href={portable.url}>{t("Переносная версия", "Portable version")} ({portable.format})</a>}
         </div>
         <div>
           <h4 className="pixel text-lg">{t("Системные требования", "System requirements")}</h4>

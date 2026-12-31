@@ -7,15 +7,15 @@ import { Card, PageHead } from "@/components/ui";
 export const metadata: Metadata = { title: "Версия для Windows", description: "Статус версии и системные требования VELTRIX Launcher для Windows x64." };
 
 const steps = [
-  ["01", "Скачайте ZIP", "Portable-архив для Windows x64."],
-  ["02", "Распакуйте", "В отдельную папку, не запуская из архива."],
-  ["03", "Запустите", "Исполняемый файл VELTRIX внутри папки."],
+  ["01", "Скачайте EXE", "Установщик для Windows x64."],
+  ["02", "Установите", "Запустите установщик и следуйте инструкциям."],
+  ["03", "Запустите", "Откройте VELTRIX после установки."],
 ];
 
 export default function Page() {
   return (
     <>
-      <PageHead eyebrow="VELTRIX LAUNCHER" title="ВЕРСИЯ ДЛЯ WINDOWS" text="Переносная версия лаунчера для Windows 10 и 11." />
+      <PageHead eyebrow="VELTRIX LAUNCHER" title="ВЕРСИЯ ДЛЯ WINDOWS" text="Установщик лаунчера для Windows 10 и 11." />
       <div className="wrap py-12">
         <DownloadPanel />
         {siteConfig.downloadUrl && <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -27,7 +27,7 @@ export default function Page() {
             </Card>
           ))}
         </div>}
-        <Link href="/docs#install" className="btn btn-ghost mt-10">Как установить после выхода</Link>
+        <Link href="/docs#install" className="btn btn-ghost mt-10">Как установить</Link>
       </div>
     </>
   );

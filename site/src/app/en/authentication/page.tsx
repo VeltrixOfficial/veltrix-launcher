@@ -21,7 +21,7 @@ export default function Page() {
       <section className="page-head">
         <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-[0.85fr_1.15fr] lg:py-16">
           <div className="min-w-0">
-            <p className="eyebrow">WINDOWS 10 / 11 · X64 · RELEASE 1.0</p>
+            <p className="eyebrow">WINDOWS 10 / 11 · X64 · RELEASE 1.0.3</p>
             <h1 className="pixel text-4xl font-bold md:text-5xl">VELTRIX LAUNCHER</h1>
             <p className="lead mt-5">An independent launcher for Minecraft: Java Edition. Organize game profiles, choose a version and select a server from one window.</p>
             <p className="mt-4">Playing requires a personal Microsoft account and a valid Java Edition license. VELTRIX does not support offline authentication.</p>
@@ -44,7 +44,7 @@ export default function Page() {
       <section className="wrap py-12" id="authentication">
         <p className="eyebrow">MINECRAFT SERVICES</p>
         <h2 className="pixel text-3xl font-bold md:text-4xl">Sign-in and license checks</h2>
-        <p className="mt-4 max-w-3xl"><strong>Development status.</strong> Version {siteConfig.version} has Microsoft sign-in configured for testing. End-to-end sign-in and gameplay on Windows have not yet been confirmed. No public download is available yet. The screenshot shows the festive v1.0 release interface.</p>
+        <p className="mt-4 max-w-3xl"><strong>Development status.</strong> Version {siteConfig.version} has Microsoft sign-in configured for testing. End-to-end sign-in and gameplay on Windows have not yet been confirmed. The release installer is listed on the Windows download page. The screenshot shows the festive v1.0 release interface.</p>
         <p className="mt-3 max-w-3xl"><strong>Guest access.</strong> You can manage profiles, prepare game files and change the name shown in VELTRIX before signing in. That name never replaces your Minecraft identity. A guest cannot launch a single-player game or join a server through VELTRIX.</p>
         <p className="muted mt-3 max-w-3xl">The steps below describe how sign-in is designed to work. End-to-end testing with Minecraft Services is still pending. The launcher uses the OAuth 2.0 device code flow and requests <code>XboxLive.signin</code> for Xbox authentication and <code>offline_access</code> to renew the session. Session renewal does not enable offline play.</p>
         <ol className="mt-8 grid gap-6 lg:grid-cols-3">

@@ -10,7 +10,7 @@ VELTRIX stores preferences, profiles, server addresses, appearance settings and 
 
 ## Microsoft sign-in
 
-Microsoft sign-in is configured for testing in version 1.0. The following describes the intended sign-in flow. You enter the device code on Microsoft’s website. VELTRIX does not ask for your Microsoft password. It uses Microsoft, Xbox Live and Minecraft Services to authenticate, check game ownership and retrieve your Java Edition profile.
+Microsoft sign-in is configured for testing in version 1.0.3. The following describes the intended sign-in flow. You enter the device code on Microsoft’s website. VELTRIX does not ask for your Microsoft password. It uses Microsoft, Xbox Live and Minecraft Services to authenticate, check game ownership and retrieve your Java Edition profile.
 
 The launcher requests XboxLive.signin to sign in through Xbox and offline_access to renew the session. It stores the Minecraft name and UUID, license status, available Xbox identifiers, account link time, and a Minecraft access token, a Microsoft refresh token when provided, and expiration information. It encrypts the local session file using Electron safeStorage. At launch it passes the game profile and Minecraft session token to the game.
 

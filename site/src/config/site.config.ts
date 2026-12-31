@@ -15,7 +15,7 @@ export const siteConfig = {
   version: downloads.version,
   stage: "Release",
   platform: "Windows 10 / 11",
-  downloadUrl: process.env.VELTRIX_DOWNLOAD_URL || downloads.portable.url,
+  downloadUrl: process.env.VELTRIX_DOWNLOAD_URL || downloads.installer.url || downloads.portable.url,
   hasDownload: Boolean(process.env.VELTRIX_DOWNLOAD_URL || downloads.portable.url || downloads.installer.url),
   arch: "x64",
   /** "owner/repo": если заполнить, релизы берутся из GitHub Releases */
