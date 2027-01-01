@@ -1,6 +1,6 @@
 {
-  "version": "1.0.3",
-  "releaseDate": "2026-12-31",
+  "version": "1.0.4",
+  "releaseDate": "2027-01-01",
   "portable": {
     "os": "Windows",
     "arch": "x64",
@@ -10,7 +10,7 @@
   },
   "installer": {
     "format": "EXE",
-    "url": "https://github.com/VeltrixOfficial/veltrix-launcher/releases/download/v1.0.3/VELTRIX-Setup-1.0.3-x64.exe"
+    "url": "https://github.com/VeltrixOfficial/veltrix-launcher/releases/download/v1.0.4/VELTRIX-Setup-1.0.4-x64.exe"
   },
   "requirements": [
     "Windows 10 или 11, 64-bit",

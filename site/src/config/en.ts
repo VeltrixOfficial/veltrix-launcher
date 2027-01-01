@@ -10,8 +10,8 @@ export const featuresEn = [
   ["Workshop", "A section for customization and your own add-ons."],
 ];
 export const faqEn = [
-  {q:"What is VELTRIX?",a:"A Minecraft: Java Edition launcher for Windows, Current version: 1.0.3."},
-  {q:"Can I launch the game yet?",a:"Microsoft sign-in and game launch are being tested in version 1.0.3. A signed-in account and a valid Minecraft: Java Edition license are required. Launching without sign-in is not supported."},
+  {q:"What is VELTRIX?",a:"A Minecraft: Java Edition launcher for Windows. The current version is 1.0.4."},
+  {q:"Can I launch the game yet?",a:"Microsoft sign-in and game launch are being tested in version 1.0.4. A signed-in account and a valid Minecraft: Java Edition license are required. Launching without sign-in is not supported."},
   {q:"Can I play as a guest?",a:"No. Guests can change preferences, create profiles and prepare game files. A VELTRIX display name never changes your Minecraft username. Single-player and multiplayer require sign-in and a license."},
   {q:"When can I download the launcher?",a:"The launcher is now available for download."},
   {q:"Which Windows versions are supported?",a:"Windows 10 and Windows 11, 64-bit."},

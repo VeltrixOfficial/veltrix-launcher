@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.0.4",
+    "date": "2027-01-01",
+    "summary": "Customisable home screen, notification centre and interface sounds.",
+    "changes": {
+      "new": [
+        "Choose from three home layouts, reorder sections and pin up to four shortcuts.",
+        "Use the bell to see the last 50 events and filter unread notifications.",
+        "Choose your own WAV, MP3 or OGG sounds for four event types and adjust the volume."
+      ]
+    }
+  },
+  {
     "version": "1.0.3",
     "date": "2026-12-31",
     "summary": "The first VELTRIX release for Windows x64.",

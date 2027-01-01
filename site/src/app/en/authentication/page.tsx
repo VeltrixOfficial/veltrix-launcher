@@ -21,7 +21,7 @@ export default function Page() {
       <section className="page-head">
         <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-[0.85fr_1.15fr] lg:py-16">
           <div className="min-w-0">
-            <p className="eyebrow">WINDOWS 10 / 11 · X64 · RELEASE 1.0.3</p>
+            <p className="eyebrow">WINDOWS 10 / 11 · X64 · RELEASE 1.0.4</p>
             <h1 className="pixel text-4xl font-bold md:text-5xl">VELTRIX LAUNCHER</h1>
             <p className="lead mt-5">An independent launcher for Minecraft: Java Edition. Organize game profiles, choose a version and select a server from one window.</p>
             <p className="mt-4">Playing requires a personal Microsoft account and a valid Java Edition license. VELTRIX does not support offline authentication.</p>

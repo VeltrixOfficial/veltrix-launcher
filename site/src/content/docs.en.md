@@ -1,6 +1,6 @@
 # Getting started {start}
 
-VELTRIX is a Minecraft: Java Edition launcher for Windows. Current version: 1.0.3. The following explains setup and installation.
+VELTRIX is a Minecraft: Java Edition launcher for Windows. Current version: 1.0.4. The following explains setup and installation.
 
 | Setting | Value |
 |---|---|
@@ -41,12 +41,13 @@ A server modpack requires an HTTPS manifest. Install only modpacks from trusted 
 
 In **Settings**, choose a profile, memory allocation, Java and screen resolution. Check Java, then save your changes. Use Java from a trusted source.
 
+Open **Customise home** to choose a layout, hide sections or pin up to four shortcuts. The bell opens your last 50 notifications. In **Interface sounds**, adjust the volume or choose a WAV, MP3 or OGG file up to 2 seconds long and 512 KB in size. These preferences save automatically.
+
 # Updates {updates}
 
-For a manual update, download the new installer from the website. See the [version history](/en/releases).
+In version 1.0.3 or later, open **About** and check for updates. Close Minecraft and confirm the installation. VELTRIX verifies the file size and SHA-256 checksum before installing.
 
-> [!NOTE]
-> In the 0.6.1 build the update repository was not configured.
+To update manually, download the [installer](/en/download). See the [version history](/en/releases) for details.
 
 # Troubleshooting {troubleshooting}
 
@@ -58,7 +59,7 @@ For a manual update, download the new installer from the website. See the [versi
 
 ## Minecraft does not launch
 
-Microsoft sign-in and game launch are being tested in version 1.0.3.
+Microsoft sign-in and game launch are being tested in version 1.0.4.
 
 - Check that your profile is installed.
 - Java 17 is required for 1.20.1. Minecraft 1.20.5 and newer require Java 21.
@@ -68,7 +69,7 @@ If the issue persists, remove codes, tokens and personal details from the error 
 
 # Microsoft sign-in {microsoft}
 
-Microsoft sign-in is configured for testing in version 1.0.3. A signed-in account and valid Java Edition license are required to play. Offline sign-in is not supported.
+Microsoft sign-in is configured for testing in version 1.0.4. A signed-in account and valid Java Edition license are required to play. Offline sign-in is not supported.
 
 When signing in, the launcher displays a device code. Enter it only on Microsoft's website, and only if you initiated the sign-in. Never send it to support.
 
